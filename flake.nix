@@ -9,7 +9,7 @@
 
   outputs = { self, librelane }:
     let
-      system = "x86_64-linux";
+      system = "aarch64-darwin";
       pkgs = librelane.legacyPackages.${system};
 
       verificationPackages = ps: with ps; [
@@ -22,7 +22,6 @@
         gnumake
         verilator
         iverilog
-        verible
         gtkwave
         graphviz
       ];
