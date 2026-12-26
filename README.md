@@ -8,67 +8,47 @@ We use Nix to manage tool versions and dependencies. The `flake.nix` file define
 
 ## Getting started
 
-The initial toolchain has been tested on Windows using WSL2 and Ubuntu 24.04 (x86-64). Native x86-64 Linux should be our next supported platform. We haven't validated macOS or ARM yet, and the current flake only exposes an x86-64 Linux environment. If you're on one of those platforms, reach out to the infrastructure team before following the guide.
+....The initial toolchain has been tested on Windows using WSL2 and Ubuntu 24.04 (x86-64). Native x86-64 Linux should be our next supported platform. We haven't validated macOS or ARM yet, and the current flake only exposes an x86-64 Linux environment. If you're on one of those platforms, reach out to the infrastructure team before following the guide....
 
-### 1. Set up WSL (Windows only)
+This toolchain has been tested on an M3 Mac running MacOS (aarch64-darwin).
 
-If you don't already have Ubuntu, open PowerShell and run:
+### 1. Install Nix
 
-```powershell
-wsl --install -d Ubuntu-24.04
-```
-
-Follow the prompts, restart if needed, and confirm that Ubuntu is using WSL2:
-
-```powershell
-wsl -l -v
-```
-
-Open Ubuntu and set up your Linux username and password. Keep UVASIC repositories in your Linux home directory (`~/UVASIC`) rather than on the Windows drive (`/mnt/c/`).
-
-### 2. Install Nix
-
-In Ubuntu, check that systemd is running and install Git and curl:
+Check that launchd is running and install Git and curl:
 
 ```bash
 ps -p 1 -o comm=
-sudo apt update
-sudo apt install -y git curl
+brew update
+brew install -y git curl
 ```
 
-The first command should print `systemd`. If it doesn't, see the [WSL systemd guide](https://learn.microsoft.com/en-us/windows/wsl/systemd). Install Nix using the [LibreLane installation instructions](https://librelane.readthedocs.io/en/latest/installation/nix_installation/installation_win.html):
+The first command should print `/sbin/launchd`. Install Nix using the [LibreLane installation instructions](https://librelane.readthedocs.io/en/latest/installation/nix_installation/installation_macos.html):
 
 ```bash
 curl --proto '=https' --tlsv1.2 -fsSL https://artifacts.nixos.org/nix-installer | sh -s -- install --no-confirm --extra-conf "
-  extra-substituters = https://nix-cache.fossi-foundation.org
-  extra-trusted-public-keys = nix-cache.fossi-foundation.org:3+K59iFwXqKsL7BNu6Guy0v+uTlwsxYQxjspXzqLYQs=
-  extra-experimental-features = nix-command flakes
+    extra-substituters = https://nix-cache.fossi-foundation.org
+    extra-trusted-public-keys = nix-cache.fossi-foundation.org:3+K59iFwXqKsL7BNu6Guy0v+uTlwsxYQxjspXzqLYQs=
+    extra-experimental-features = nix-command flakes
 "
 ```
 
-This sets up Nix and the binary cache used for LibreLane's EDA dependencies. If you already have Nix installed, follow the existing-installation section of the LibreLane guide instead of installing it again. Close and reopen Ubuntu, then run:
+This sets up Nix and the binary cache used for LibreLane's EDA dependencies. If you already have Nix installed, follow the existing-installation section of the LibreLane guide instead of installing it again. Close and reopen Terminal, then run:
 
 ```bash
 nix --version
 nix config check
 ```
 
-If the diagnostic reports permission denied in a Windows PATH directory, retry with Windows paths temporarily removed:
+A message saying you are not trusted by the Nix daemon is informational; there's no need to grant additional privileges.
 
-```bash
-PATH="$(echo "$PATH" | tr ':' '\n' | grep -v '^/mnt/c/' | paste -sd: -)" nix config check
-```
-
-A message saying you are not trusted by the Nix daemon is informational; there's no need to grant additional privileges. Native Linux users can use the corresponding [LibreLane installation guide](https://librelane.readthedocs.io/en/latest/installation/index.html).
-
-### 3. Start the development environment
+### 2. Start the development environment
 
 Once the preview branch is available, clone it:
 
 ```bash
 mkdir -p ~/UVASIC
 cd ~/UVASIC
-git clone -b feat/8-toolchain-preview https://github.com/UVASIC/eda-infrastructure.git
+git clone -b feat/8-toolchain-preview-macos-test https://github.com/UVASIC/eda-infrastructure.git
 cd eda-infrastructure
 nix develop .#rtl
 ```
@@ -95,11 +75,9 @@ Enter the RTL shell from the root of this repository. Run:
 ```bash
 python3 --version
 verilator --version
-verible-verilog-lint --version
 python3 -m pytest --version
 python3 -c 'import cocotb; print(cocotb.__version__)'
 cd tests/mac
-verible-verilog-lint mac.sv
 verilator --lint-only -Wall mac.sv
 make SIM=verilator
 make clean
@@ -149,7 +127,7 @@ These are the versions observed on our initial WSL machine. The lock file is the
 | GNU Make | 4.4.1 | Running builds and tests |
 | Verilator | 5.044 | Primary RTL simulator and lint |
 | Icarus Verilog | 13.0 (development snapshot) | Secondary simulator |
-| Verible | v0.0-4023-gc1271a00 | SystemVerilog lint and formatting |
+| Verible | v0.0-4023-gc1271a00 | SystemVerilog lint and formatting | (still figuring out MacOS support)
 | cocotb | 2.0.1 | Functional verification |
 | pytest | 8.4.2 | Python testing |
 | LibreLane | 3.0.19 | RTL-to-GDSII flow |
