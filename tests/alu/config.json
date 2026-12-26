@@ -1,0 +1,7 @@
+{
+  "DESIGN_NAME": "alu",
+  "VERILOG_FILES": ["dir::alu.sv", "dir::full_adder.sv", "dir::ripple_carry_adder.sv", "dir::std_param.sv"],
+  "FP_CORE_UTIL": 35,
+  "USE_SLANG": true,
+  "MAX_TRANSITION_CONSTRAINT": 10
+}
