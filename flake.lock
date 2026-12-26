@@ -116,24 +116,7 @@
     },
     "root": {
       "inputs": {
-        "librelane": "librelane",
-        "verible-nixpkgs": "verible-nixpkgs"
-      }
-    },
-    "verible-nixpkgs": {
-      "locked": {
-        "lastModified": 1771690783,
-        "narHash": "sha256-sbUSE9/v2wKoY9BAYvHaW3KRNb+ClV3fKO4ITFPnVX4=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "a909f97e59e8ac410e99b9e890dcd5a51810ed72",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "a909f97e59e8ac410e99b9e890dcd5a51810ed72",
-        "type": "github"
+        "librelane": "librelane"
       }
     }
   },
