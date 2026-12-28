@@ -59,6 +59,35 @@ make clean
 make SIM=verilator
 ```
 
+### Automated RTL checks
+
+From the repository root, run:
+
+```bash
+nix develop --no-update-lock-file .#rtl --command make ci
+```
+
+The following Makefile targets are available:
+
+| Target | Purpose |
+|---|---|
+| `make lint-style` | Lint all tracked and non-ignored Verilog and SystemVerilog source files |
+| `make lint-rtl` | Check configured design hierarchies using Verilator |
+| `make lint` | Execute both linting stages |
+| `make test-verilator` | Execute the Verilator functional regression |
+| `make test-icarus` | Execute the Icarus functional regression |
+| `make test` | Execute both functional regressions |
+| `make ci` | Execute all RTL checks |
+| `make clean` | Remove generated simulation artifacts |
+
+Contributors should run `make ci` within the RTL development environment before submitting a pull request.
+
+GitHub Actions executes the same checks using the pinned Nix environment on every pull request and push to `main`.
+
+Lint violations, syntax errors, and failed functional regressions cause the workflow to fail. Contributors should resolve these issues before merging their changes.
+
+Physical implementation and fabrication signoff are currently validated separately.
+
 ### Icarus Verilog functional simulation
 
 ```bash
