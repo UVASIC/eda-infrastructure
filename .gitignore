@@ -1,0 +1,14 @@
+# Simulation and Python artifacts
+sim_build/
+results.xml
+__pycache__/
+.pytest_cache/
+*.vcd
+*.fst
+
+# Physical implementation artifacts
+runs/
+
+# Nix build outputs
+result
+result-*
